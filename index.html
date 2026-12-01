@@ -8,6 +8,12 @@
 <meta property="og:title" content="Stanley Cahyono">
 <meta property="og:description" content="Cornell University, SC Johnson College of Business, Class of 2030. Seeking Summer 2027 investment banking and buyside internships.">
 <meta property="og:type" content="profile">
+<meta property="og:url" content="https://stanleycahyono.github.io/Personalwebsite/">
+<meta property="og:image" content="https://stanleycahyono.github.io/Personalwebsite/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stanley Cahyono, Cornell University">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='700' letter-spacing='1' fill='%23fff' text-anchor='middle'%3ESC%3C/text%3E%3C/svg%3E">
 <style>
@@ -41,6 +47,7 @@ ul{padding:0;list-style:none}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.nb{white-space:nowrap}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .skip{position:absolute;left:var(--gutter);top:-100px;z-index:100;background:var(--paper);color:var(--ink);padding:.6rem 1rem;font-weight:600}
 .skip:focus{top:12px}
@@ -75,7 +82,7 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
 }
 
 /* ---------- Hero ---------- */
-.hero{background:var(--ink);color:var(--paper);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:calc(var(--nav-h) + 48px)}
+.hero{position:relative;overflow:hidden;isolation:isolate;background:var(--ink);color:var(--paper);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:calc(var(--nav-h) + 48px)}
 .hero h1{font-stretch:125%;font-weight:600;font-size:clamp(3.1rem,13.6vw,6rem);line-height:.92;letter-spacing:-.025em;text-transform:uppercase;margin-bottom:clamp(2rem,5vw,3.5rem)}
 .hero h1 .line{display:block;overflow:hidden;padding-bottom:.04em}
 .hero h1 .line span{display:block}
@@ -84,6 +91,28 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
   .hero h1 .line:nth-child(2) span{animation-delay:.09s}
   .hero .intro,.hero .band{animation:fade 1s var(--ease) .35s both}
 }
+.hero > .wrap{position:relative;z-index:1}
+.hero-media{position:absolute;z-index:0;top:0;right:0;bottom:0;width:42vw;margin:0}
+.hero-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 24%}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,10,.6) 0,rgba(10,10,10,0) 22%)}
+@media (min-width:861px){
+  .hero-copy{max-width:calc(58vw - max(var(--gutter),(100vw - var(--max))/2 + var(--gutter)) - 3.5rem)}
+  .hero h1{font-size:clamp(3.1rem,7.2vw,6rem)}
+  .hero .intro{grid-template-columns:1fr;gap:1.5rem}
+  .hero .intro .target{justify-self:start}
+}
+@media (max-width:860px){
+  .hero{min-height:0;padding-top:0;justify-content:flex-start}
+  .hero-media{position:relative;inset:auto;width:100%;height:64vh;height:64svh;min-height:400px;max-height:680px}
+  .hero-media img{object-position:50% 14%}
+  .hero-media::after{background:linear-gradient(to bottom,rgba(10,10,10,.55) 0,rgba(10,10,10,0) 16%,rgba(10,10,10,0) 58%,rgba(10,10,10,.8) 84%,var(--ink) 100%)}
+  .hero > .wrap{margin-top:-4.75rem}
+}
+@media (min-width:861px) and (max-width:1279px){.cta .sub-mail{display:none}}
+@media (prefers-reduced-motion:no-preference){
+  .hero-media img{animation:settle 1.8s var(--ease) both}
+}
+@keyframes settle{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
 @keyframes rise{from{transform:translateY(105%)}to{transform:none}}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);padding-bottom:clamp(2rem,4vw,3rem)}
@@ -93,11 +122,12 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
 .intro .target{font-family:var(--serif);font-variation-settings:"opsz" 36;font-size:clamp(1.375rem,2.4vw,2rem);line-height:1.25;letter-spacing:-.01em;max-width:22ch;justify-self:end;text-wrap:balance}
 @media (max-width:640px){.intro .target{justify-self:start}}
 .band{border-top:1px solid var(--rule-dark);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:clamp(1.25rem,2.5vw,1.75rem) clamp(1.5rem,3vw,2.25rem)}
-.actions{display:flex;flex-wrap:wrap;gap:clamp(1.75rem,3.5vw,3rem)}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem clamp(1.5rem,2.6vw,2.5rem)}
 .cta{display:inline-flex;align-items:center;gap:.7rem;padding:.4rem 0 .55rem;font-stretch:118%;font-weight:500;font-size:clamp(1.125rem,1.6vw,1.375rem);letter-spacing:-.01em;text-decoration:none;background:linear-gradient(var(--paper),var(--paper)) 0 100%/0 1px no-repeat,linear-gradient(#4a4a4f,#4a4a4f) 0 100%/100% 1px no-repeat;transition:background-size .6s var(--ease)}
 .cta:hover{background-size:100% 1px,100% 1px}
 .cta svg{width:15px;height:15px;flex:none;transition:transform .45s var(--ease)}
 .cta:hover svg{transform:translate(3px,-3px)}
+.cta-dl:hover svg{transform:translateY(2px)}
 .cta .sub{font-stretch:100%;font-weight:400;font-size:.8em;color:var(--mute-dark);letter-spacing:0}
 .loc{color:var(--mute-dark);font-size:.875rem;letter-spacing:.02em;white-space:nowrap}
 @media (max-width:640px){
@@ -113,12 +143,22 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
 .section{padding-block:clamp(72px,10vw,144px);border-top:1px solid var(--rule)}
 .section:first-of-type{border-top:0}
 .split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(2rem,5vw,5rem)}
-.split > h2{position:sticky;top:calc(var(--nav-h) + 32px);align-self:start}
+.split > h2,.split > .side{position:sticky;top:calc(var(--nav-h) + 32px);align-self:start}
+.side-note{margin-top:1rem;color:var(--graphite);font-size:.9375rem;max-width:26ch;line-height:1.5}
+.case{padding-block:clamp(2rem,3.5vw,2.75rem);border-top:1px solid var(--rule)}
+.case:first-child{border-top-color:var(--ink);padding-top:clamp(1.5rem,2.5vw,2rem)}
+.case-meta{display:flex;justify-content:space-between;gap:1rem;font-size:.875rem;font-weight:500;color:var(--graphite)}
+.case-meta span{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.case-title{font-family:var(--serif);font-weight:400;font-variation-settings:"opsz" 40;font-size:clamp(1.5rem,2.6vw,2.125rem);line-height:1.2;letter-spacing:-.012em;margin-top:.9rem;max-width:24em;text-wrap:balance}
+.case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 2rem;margin-top:clamp(1.5rem,2.5vw,2rem)}
+.case-grid dt{font-size:.8125rem;font-weight:600;letter-spacing:.01em;padding-bottom:.55rem;margin-bottom:.65rem;border-bottom:1px solid var(--rule)}
+.case-grid dd{font-size:.9688rem;line-height:1.55;color:#26272a}
+@media (max-width:1100px){.case-grid{grid-template-columns:1fr;gap:1.25rem}.case-grid dt{border-bottom:0;padding-bottom:0;margin-bottom:.2rem;color:var(--graphite);font-weight:500}}
 h2{font-stretch:125%;font-weight:500;font-size:clamp(1.75rem,3.2vw,2.625rem);line-height:1.05;letter-spacing:-.025em}
 h3{font-weight:600}
 @media (max-width:860px){
   .split{grid-template-columns:1fr;gap:2rem}
-  .split > h2{position:static}
+  .split > h2,.split > .side{position:static}
 }
 
 /* About */
@@ -152,6 +192,7 @@ h3{font-weight:600}
 .figures dd{order:-1;font-stretch:125%;font-weight:500;font-size:clamp(1.75rem,3.4vw,2.625rem);line-height:1;letter-spacing:-.025em;font-variant-numeric:tabular-nums lining-nums}
 .figures dd span{font-size:max(.5em,.9375rem);color:var(--graphite);letter-spacing:0}
 .honors{margin-top:1.1rem;color:#26272a;max-width:68ch}
+.honors .lbl{color:var(--graphite);margin-right:.75rem}
 @media (max-width:540px){
   .figures{grid-template-columns:1fr 1fr;gap:1.5rem 1.25rem}
   .figures div:last-child{grid-column:1/-1}
@@ -203,6 +244,7 @@ footer a:hover{color:var(--paper)}
       <div class="links" id="links">
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
+        <a href="#work">Work</a>
         <a href="#education">Education</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
@@ -217,6 +259,7 @@ footer a:hover{color:var(--paper)}
   <ul>
     <li><a href="#about">About</a></li>
     <li><a href="#experience">Experience</a></li>
+    <li><a href="#work">Selected Work</a></li>
     <li><a href="#education">Education</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -225,7 +268,8 @@ footer a:hover{color:var(--paper)}
 </div>
 
 <section class="hero dark" id="top" aria-label="Introduction">
-  <div class="wrap">
+  <figure class="hero-media"><img src="profile.jpg" alt="Portrait of Stanley Cahyono" width="1000" height="1250" fetchpriority="high" decoding="async"></figure>
+  <div class="wrap"><div class="hero-copy">
     <h1><span class="line"><span>Stanley</span></span><span class="line"><span>Cahyono</span></span></h1>
     <div class="intro">
       <p class="school"><strong>Cornell University, SC Johnson College of Business</strong><span>B.S. Applied Economics and Management &amp; Information Science (planned), Class&nbsp;of&nbsp;2030</span></p>
@@ -233,12 +277,12 @@ footer a:hover{color:var(--paper)}
     </div>
     <div class="band">
       <ul class="actions">
-        <li><a class="cta" href="mailto:sc3593@cornell.edu">Email <span class="sub">sc3593@cornell.edu</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></li>
+        <li><a class="cta" href="mailto:sc3593@cornell.edu">Email <span class="sub sub-mail">sc3593@cornell.edu</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></li>
         <li><a class="cta" href="https://www.linkedin.com/in/stanleycahyono/" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></li>
+        <li><a class="cta cta-dl" href="Stanley_Cahyono_Resume.pdf" download>Résumé <span class="sub">PDF</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 2v8M3.5 6.5 7 10l3.5-3.5M2.5 12.5h9"/></svg></a></li>
       </ul>
-      <p class="loc">Ithaca, New York</p>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <main id="main">
@@ -264,7 +308,7 @@ footer a:hover{color:var(--paper)}
               <p class="role"><b>Assistant to the Chairman, Renewable Energy Board</b><span>Indonesia</span></p>
             </div>
             <ul class="points">
-              <li>Wrote a comparative cost analysis of Sustainable Aviation Fuel (SAF) vs Jet A-1 at 2.4%, 5%, 10% and 30% blend levels.</li>
+              <li>Wrote a comparative cost analysis of Sustainable Aviation Fuel (SAF) vs <span class="nb">Jet A-1</span> at 2.4%, 5%, 10% and 30% blend levels.</li>
               <li>Maintained blended-volume trackers for the SAF rollout in Jakarta and Bali across two years; produced monthly milestone reports reviewed by the Chairman with Pertamina and the aviation fuel terminal team.</li>
             </ul>
           </li>
@@ -321,6 +365,44 @@ footer a:hover{color:var(--paper)}
     </div>
   </section>
 
+  <section class="section" id="work" aria-labelledby="work-h">
+    <div class="wrap split">
+      <div class="side">
+        <h2 id="work-h">Selected Work</h2>
+        <p class="side-note">Three projects in more depth than a resume line allows.</p>
+      </div>
+      <div class="cases">
+        <article class="case">
+          <p class="case-meta">Hiswana Migas, Renewable Energy Board<span>2023 – 2026</span></p>
+          <h3 class="case-title">Sustainable Aviation Fuel vs <span class="nb">Jet A-1</span>: the cost at four blend levels</h3>
+          <dl class="case-grid">
+            <div><dt>Scope</dt><dd>The SAF rollout in Jakarta and Bali, tracked across two years.</dd></div>
+            <div><dt>My work</dt><dd>A comparative cost analysis of SAF vs <span class="nb">Jet A-1</span> at 2.4%, 5%, 10% and 30% blends, blended-volume trackers, monthly milestone reports, and briefs on Pertamina’s e-methanol joint venture with MGH Energy.</dd></div>
+            <div><dt>Reviewed by</dt><dd>The Chairman, together with Pertamina and the aviation fuel terminal team.</dd></div>
+          </dl>
+        </article>
+        <article class="case">
+          <p class="case-meta">Center for Young Scientists Indonesia<span>2023 – 2024</span></p>
+          <h3 class="case-title">An LRT/MRT feasibility study for Surabaya, taken to city council</h3>
+          <dl class="case-grid">
+            <div><dt>Scope</dt><dd>Light rail and mass rapid transit feasibility for Surabaya, with faculty from Universitas Indonesia.</dd></div>
+            <div><dt>My work</dt><dd>Led a 4-person research team and presented policy recommendations at 2 DPRD Kota Surabaya hearings.</dd></div>
+            <div><dt>Outcome</dt><dd>Contributed to a broader government feasibility study with PwC and Mott MacDonald; 3rd of 190 at the Indonesian National Conference of Young Scientists.</dd></div>
+          </dl>
+        </article>
+        <article class="case">
+          <p class="case-meta">Bank Mandiri, Private Wealth Management<span>2024 – 2025</span></p>
+          <h3 class="case-title">Daily coverage of Indonesian rates, FX and equities for an $800m AUM division</h3>
+          <dl class="case-grid">
+            <div><dt>Scope</dt><dd>Market notes and central bank policy commentary for a regional wealth management division.</dd></div>
+            <div><dt>My work</dt><dd>30+ daily market notes and a daily comparison matrix of short-, medium- and long-term FR-series government bonds.</dd></div>
+            <div><dt>Client side</dt><dd>Joined the managing director in 20+ annual allocation reviews with major Indonesian clients.</dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="education" aria-labelledby="edu-h">
     <div class="wrap split">
       <h2 id="edu-h">Education</h2>
@@ -332,6 +414,7 @@ footer a:hover{color:var(--paper)}
               <p class="dates">Expected May 2030</p>
               <p class="role"><b>B.S., Applied Economics and Management &amp; Information Science (planned)</b><span>Ithaca, NY</span></p>
             </div>
+            <p class="honors"><span class="lbl">Activities</span>Cornell Trading · Indonesian Association at Cornell</p>
           </li></ul>
         </div>
         <div class="school-block">
@@ -413,6 +496,11 @@ footer a:hover{color:var(--paper)}
         <span class="k">LinkedIn</span>
         <a class="v" href="https://www.linkedin.com/in/stanleycahyono/" target="_blank" rel="noopener">in/stanleycahyono</a>
         <svg class="arrow" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 17 17 5M8 5h9v9"/></svg>
+      </div>
+      <div class="channel">
+        <span class="k">Résumé</span>
+        <a class="v" href="Stanley_Cahyono_Resume.pdf" download>Download PDF</a>
+        <svg class="arrow" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M11 3v13M5.5 10.5 11 16l5.5-5.5M4 19.5h14"/></svg>
       </div>
     </div>
   </section>
